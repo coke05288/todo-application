@@ -1,24 +1,43 @@
 import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import DateHeader from './components/DateHeader';
+import TodoList from './components/TodoList';
+import FloatingButton from './components/FloatingButton';
+import { useTodos } from './hooks/useTodos';
+import styles from './styles/layouts/App.module.css';
 
 function App() {
+  const {
+    todos,
+    addTodo,
+    toggleTodo,
+    deleteTodo,
+    addTag,
+    removeTag,
+    canAddMore,
+    maxReached
+  } = useTodos();
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className={styles.container}>
+      <div className={styles.wrapper}>
+        <DateHeader />
+        
+        <main className={styles.main}>
+          <TodoList
+            todos={todos}
+            onToggle={toggleTodo}
+            onDelete={deleteTodo}
+            onAddTag={addTag}
+            onRemoveTag={removeTag}
+          />
+        </main>
+
+        <FloatingButton
+          onAddTodo={addTodo}
+          disabled={!canAddMore}
+          maxReached={maxReached}
+        />
+      </div>
     </div>
   );
 }

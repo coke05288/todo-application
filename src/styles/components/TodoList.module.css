@@ -1,0 +1,41 @@
+.container {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.emptyIcon {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1rem;
+  background-color: var(--bg-tertiary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emptyIconSvg {
+  width: 2rem;
+  height: 2rem;
+  color: var(--text-muted);
+}
+
+.emptyTitle {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  margin-bottom: 0.25rem;
+}
+
+.emptySubtitle {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.todoItem {
+  margin-bottom: 0.75rem;
+}

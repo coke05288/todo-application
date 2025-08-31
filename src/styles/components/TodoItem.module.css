@@ -1,0 +1,154 @@
+.container {
+  position: relative;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  border-radius: 1rem;
+  border: 2px solid;
+  transition: all 0.2s ease-in-out;
+}
+
+.containerDefault {
+  background-color: var(--bg-secondary);
+  border-color: var(--bg-tertiary);
+}
+
+.containerDefault:hover {
+  border-color: var(--accent-orange);
+}
+
+.containerCompleted {
+  background-color: var(--success-bg);
+  border-color: #bbf7d0; /* green-200 */
+  opacity: 0.75;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.leftSection {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.checkbox {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 2px solid;
+  margin-right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.checkboxDefault {
+  border-color: var(--neutral-300);
+}
+
+.checkboxDefault:hover {
+  border-color: var(--accent-orange);
+}
+
+.checkboxCompleted {
+  background-color: var(--success);
+  border-color: var(--success);
+  color: white;
+}
+
+.checkIcon {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.text {
+  flex: 1;
+  color: var(--text-primary);
+}
+
+.textCompleted {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tagButton {
+  color: var(--accent-orange);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+.tagButton:hover {
+  color: var(--accent-orange-hover);
+}
+
+.deleteButton {
+  color: var(--neutral-400);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+.deleteButton:hover {
+  color: var(--text-secondary);
+}
+
+.tagsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: var(--accent-orange-light);
+  color: var(--accent-orange-hover);
+  border-radius: 9999px;
+}
+
+.tagRemove {
+  margin-left: 0.25rem;
+  color: var(--accent-orange);
+  cursor: pointer;
+}
+
+.tagRemove:hover {
+  color: var(--accent-orange-hover);
+}
+
+.tagInputForm {
+  margin-top: 0.5rem;
+}
+
+.tagInput {
+  width: 100%;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  border: 1px solid var(--neutral-300);
+  border-radius: 0.5rem;
+  outline: none;
+}
+
+.tagInput:focus {
+  border-color: var(--accent-orange);
+}

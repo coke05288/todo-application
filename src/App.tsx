@@ -1,44 +1,34 @@
 import React from 'react';
-import DateHeader from './components/DateHeader';
-import TodoList from './components/TodoList';
-import FloatingButton from './components/FloatingButton';
-import { useTodos } from './hooks/useTodos';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { TodoProvider } from './contexts/TodoContext';
+import { AuthProvider } from './contexts/AuthContext';
+import AppHeader from './components/AppHeader';
+import MainPage from './pages/MainPage';
+import LoginPage from './pages/LoginPage';
+import SignUpPage from './pages/SignUpPage';
+import PrivateRoute from './components/PrivateRoute';
 import styles from './styles/layouts/App.module.css';
 
 function App() {
-  const {
-    todos,
-    addTodo,
-    toggleTodo,
-    deleteTodo,
-    addTag,
-    removeTag,
-    canAddMore,
-    maxReached
-  } = useTodos();
-
   return (
-    <div className={styles.container}>
-      <div className={styles.wrapper}>
-        <DateHeader />
-        
-        <main className={styles.main}>
-          <TodoList
-            todos={todos}
-            onToggle={toggleTodo}
-            onDelete={deleteTodo}
-            onAddTag={addTag}
-            onRemoveTag={removeTag}
-          />
-        </main>
-
-        <FloatingButton
-          onAddTodo={addTodo}
-          disabled={!canAddMore}
-          maxReached={maxReached}
-        />
-      </div>
-    </div>
+    <AuthProvider>
+      <Router>
+        <div className={styles.container}>
+          <AppHeader />
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/signup" element={<SignUpPage />} />
+            <Route path="/" element={
+              <PrivateRoute>
+                <TodoProvider>
+                  <MainPage />
+                </TodoProvider>
+              </PrivateRoute>
+            } />
+          </Routes>
+        </div>
+      </Router>
+    </AuthProvider>
   );
 }
 

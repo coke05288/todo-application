@@ -1,5 +1,8 @@
 .container {
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
   margin-bottom: 2rem;
 }
 
@@ -8,4 +11,38 @@
   font-weight: 300;
   color: var(--text-primary);
   letter-spacing: 0.025em;
+  min-width: 300px;
+  text-align: center;
+}
+
+.navButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--text-primary);
+}
+
+.navButton:hover {
+  color: var(--accent-orange);
+  background-color: var(--bg-tertiary);
+  transform: scale(1.05);
+}
+
+.navButton:active {
+  transform: scale(0.95);
+}
+
+.navButton svg {
+  transition: transform 0.2s ease;
+}
+
+.navButton:hover svg {
+  transform: scale(1.1);
 }

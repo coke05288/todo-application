@@ -1,0 +1,243 @@
+/* 인증 페이지 스타일 */
+.container {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  background: white;
+  border-radius: 20px;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--bg-tertiary, #e7e5e4);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary, #292524);
+  margin-bottom: 0.25rem;
+}
+
+.header p {
+  color: var(--text-secondary, #57534e);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.header p .brand {
+  color: var(--text-primary, #292524);
+  font-weight: 600;
+}
+
+.header p .brandAccent {
+  color: var(--accent-orange, #ea580c);
+  font-weight: 700;
+}
+
+.form {
+  padding-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.inputGroup {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.inputGroup label {
+  font-weight: 600;
+  color: var(--text-primary, #292524);
+  font-size: 0.9rem;
+  min-width: 100px;
+  white-space: nowrap;
+}
+
+.inputGroup input {
+  flex: 1;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--bg-tertiary, #e7e5e4);
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  background: white;
+  color: var(--text-primary, #292524);
+}
+
+.inputGroup input:focus {
+  outline: none;
+  border-color: var(--accent-orange, #ea580c);
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.1);
+}
+
+.inputGroup input:disabled {
+  background: var(--bg-secondary, #f5f5f4);
+  cursor: not-allowed;
+}
+
+.inputGroup input::placeholder {
+  color: var(--text-muted, #78716c);
+}
+
+.errorMessage {
+  color: #dc2626;
+  font-size: 0.875rem;
+  padding: 0.75rem 1rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.successMessage {
+  color: var(--success, #16a34a);
+  font-size: 0.875rem;
+  padding: 0.75rem 1rem;
+  background: var(--success-bg, #dcfce7);
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.submitButton {
+  padding: 1rem 2rem;
+  background: var(--accent-orange, #ea580c);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 0.5rem;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: var(--accent-orange-hover, #c2410c);
+  transform: translateY(-1px);
+}
+
+.submitButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.footer {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.footer p {
+  color: var(--text-secondary, #57534e);
+  font-size: 0.9rem;
+}
+
+.link {
+  color: var(--accent-orange, #ea580c);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: var(--accent-orange-hover, #c2410c);
+  text-decoration: underline;
+}
+
+/* 소셜 로그인 스타일 */
+.socialLogin {
+  margin-top: 1.5rem;
+}
+
+.divider {
+  position: relative;
+  text-align: center;
+  margin: 1.5rem 0;
+  color: var(--text-muted, #78716c);
+  font-size: 0.875rem;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--bg-tertiary, #e7e5e4);
+  z-index: 0;
+}
+
+.divider span {
+  background: white;
+  padding: 0 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.socialButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.kakaoButton {
+  padding: 0.875rem 1rem;
+  background: #FEE500;
+  color: #000000;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.kakaoButton:hover:not(:disabled) {
+  background: #FDD700;
+  transform: translateY(-1px);
+}
+
+.kakaoButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 반응형 */
+@media (max-width: 480px) {
+  .container {
+    padding: 1rem;
+  }
+  
+  .card {
+    padding: 1.5rem;
+    max-width: 100%;
+  }
+  
+  .header {
+    margin-bottom: 1.25rem;
+  }
+  
+  .header h1 {
+    font-size: 1.75rem;
+  }
+}

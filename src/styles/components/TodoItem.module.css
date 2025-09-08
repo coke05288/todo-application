@@ -18,11 +18,19 @@
 
 .containerCompleted {
   background-color: var(--success-bg);
-  border-color: #bbf7d0; /* green-200 */
+  border-color: #bbf7d0;
+  /* green-200 */
   opacity: 0.75;
 }
 
+.containerSelected {
+  border-color: var(--accent-orange) !important;
+  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.3);
+  background-color: rgba(251, 146, 60, 0.05);
+}
+
 .content {
+  width: 26rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -97,14 +105,21 @@
 
 .deleteButton {
   color: var(--neutral-400);
-  font-size: 1.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 1rem;
   line-height: 1;
   cursor: pointer;
-  border: none;
+  border: 1px solid;
+  border-radius: 50%;
+  transition: all 0.2s ease-in-out;
   background: transparent;
 }
 
 .deleteButton:hover {
+  border-color: #ef4444;
+  background-color: #ef4444;
+  color: white;
   color: var(--text-secondary);
 }
 
@@ -112,13 +127,15 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 0.5rem;
+  margin-top: 1rem;
 }
 
 .tag {
   display: inline-flex;
   align-items: center;
   padding: 0.25rem 0.5rem;
+  padding-left: 0.625rem;
+  /* 10px */
   font-size: 0.75rem;
   font-weight: 500;
   background-color: var(--accent-orange-light);
@@ -126,8 +143,13 @@
   border-radius: 9999px;
 }
 
+.tag span {
+  margin-left: 0.5rem;
+}
+
 .tagRemove {
   margin-left: 0.25rem;
+  font-size: 0.8rem;
   color: var(--accent-orange);
   cursor: pointer;
 }
@@ -137,11 +159,12 @@
 }
 
 .tagInputForm {
-  margin-top: 0.5rem;
+  margin-top: 1rem;
 }
 
 .tagInput {
   width: 100%;
+  height: 2.5rem;
   padding: 0.25rem 0.75rem;
   font-size: 0.875rem;
   border: 1px solid var(--neutral-300);
